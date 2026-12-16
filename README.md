@@ -2,7 +2,7 @@
 
 [Portfolio](https://tanishk-universe.netlify.app/)
 
-Serve the repository with `python -m http.server 8000` and visit http://localhost:8000. The static deployment needs index.html and Tanishk-Kekan-Resume.pdf. No build step or credentials are required.
+Serve the repository with `python -m http.server 8000` and visit http://localhost:8000. The static deployment needs index.html. No build step or credentials are required.
 
 ## Explore
 
@@ -14,8 +14,8 @@ Serve the repository with `python -m http.server 8000` and visit http://localhos
 
 ## Maintenance
 
-Update CONTACT, PROFILE, PROJECTS, SKILLS, EDUCATION, EXPERIENCE and ACHIEVEMENTS in index.html. Supply CONTACT.linkedin only after verifying the public profile. Keep projectOrder, categories, art and mountDemo aligned when adding projects. Regenerate Tanishk-Kekan-Resume.pdf using the print stylesheet after changing portfolio information. Print on A4 with browser headers and footers disabled.
+Update CONTACT, PROFILE, PROJECTS, SKILLS, EDUCATION, EXPERIENCE and ACHIEVEMENTS in index.html. Supply CONTACT.linkedin only after verifying the public profile. Keep projectOrder, categories, art and mountDemo aligned when adding projects. The printable résumé is generated from the same data. Print on A4 with browser headers and footers disabled.
 
 ## Smoke checks
 
-Test with the CDN blocked and with WebGL enabled. Check the 2D map, desktop and mobile navigation, project filters, comparison selectors, all four demos, keyboard shortcuts, reduced motion and the résumé download. Use an authorized test submission on the deployment to verify delivery.
+Test with the CDN blocked and with WebGL enabled. Check the 2D map, desktop and mobile navigation, project filters, comparison selectors, all four demos, keyboard shortcuts, reduced motion and the résumé print dialog. Use an authorized test submission on the deployment to verify delivery.
