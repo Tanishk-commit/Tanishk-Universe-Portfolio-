@@ -355,6 +355,80 @@ details,.lane,.demo{margin:10px 0}
 }
 @media print{#resumeDoc p,#resumeDoc li{font-size:10pt;line-height:1.32}#resumeDoc h2{margin-top:.7rem}#resumeDoc ul{margin:4px 0}}
 
+@media screen{
+:root[data-theme="dark"],body{--void:#030712;--ink:#f8fafc;--mid:#0b1128;--a:#8b5cf6;--b:#22d3ee;--ion:#22d3ee;--pink:#ec4899;--green:#34d399}
+body.text-mode{background-color:var(--void)}
+#textview .available{color:var(--green)}
+#textview .bar{position:relative;z-index:2}
+#panel .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.map .destination{background:linear-gradient(120deg,#19214788,#080f23);border:1px solid var(--line);border-radius:14px;padding:9px;display:grid;justify-items:center;gap:3px}
+.map .destination:hover{border-color:var(--b)}
+.destination b{font:600 16px var(--display)}
+.destination span{color:var(--b);letter-spacing:.12em}
+.destination small{color:#b1c0da;font-size:10px}
+.map .world{position:relative;box-shadow:inset -10px -7px 11px #020618c9,0 0 22px #847cf338}
+.world.home{background:radial-gradient(circle,#fffbc8,#ffa600,#ef542a);box-shadow:0 0 19px orange;animation:pulse 3s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 29px #ff7f30;scale:1.08}}
+.world.about{background:radial-gradient(ellipse at 64% 40%,#69be92 15%,transparent 17%),radial-gradient(ellipse at 10% 64%,#7bbd8a 25%,transparent 27%),linear-gradient(30deg,#184eac,#57d6ff)}
+.world.about:after{content:'';position:absolute;inset:42% 29% auto auto;border:2px solid white;border-radius:50%;box-shadow:0 0 6px yellow}
+.world.projects{background:repeating-linear-gradient(18deg,#cd4b29,#eb9062 9px,#aa3822 14px)}
+.world.projects:after{content:'•';font-size:22px;position:absolute;inset:-6px;border:1px dashed #ffd8b860;border-radius:50%;text-align:left;animation:spin 9s linear infinite}
+.world.skills,.world.experience{background:repeating-linear-gradient(10deg,#aa6644,#ffdfa8 7px,#af6438 12px)}
+.world.skills:after,.world.github:after{content:'';position:absolute;inset:32% -31%;border:3px double #fce1a8;border-radius:50%;transform:rotate(-22deg)}
+.world.experience:after{content:'';position:absolute;inset:53% 35% 28% 19%;background:#bc4029;border-radius:50%;transform:rotate(10deg)}
+.world.education{background:linear-gradient(165deg,#7fd9ff,#174bda 50%,#72baff 55%,#083baf)}
+.world.achievements{background:radial-gradient(circle at 26% 36%,#747c91 10%,transparent 12%),radial-gradient(circle at 64% 57%,#747c91 13%,transparent 15%),#c7cede}
+.world.github{background:black;box-shadow:0 0 5px white,0 0 19px var(--pink)}
+.world.resume,.world.contact{background:none;box-shadow:none;font:34px system-ui;animation:float 5s infinite}
+.world.resume:before{content:'🚀'}
+.world.contact:before{content:'🛰️'}
+.tools,.numbers,.brief{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}
+.tools input{background:var(--mid);color:white;padding:13px 18px;border:1px solid var(--line-2);border-radius:12px;min-width:0;flex:1 1 220px;font:14px var(--body)}
+.tools output{color:#b4c4df;font:12px var(--mono)}
+#work .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+#work .tile:first-child:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:42% 58%;background:linear-gradient(125deg,#192640,#0b1128);border-color:#22d3ee59}
+#work .tile:first-child strong{font-size:clamp(27px,3vw,42px);letter-spacing:-.04em}
+.visual{flex-shrink:0;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--tone) 72%,transparent),transparent 74%),linear-gradient(#94adfc0e 1px,transparent 1px),linear-gradient(90deg,#94adfc0e 1px,transparent 1px),var(--mid);background-size:auto,22px 22px,22px 22px,auto}
+.v0{height:100%;min-height:230px}
+.scanner{position:relative;display:grid;place-items:center;width:70%;max-width:220px;aspect-ratio:1;border-radius:50%;border:1px dashed #56f8df66;box-shadow:0 0 0 16px #53ffee08,0 0 0 36px #53ffee08}
+.scanner svg{width:90%;height:auto;color:#99fff0}
+.scanner i{position:absolute;left:5%;width:90%;height:1px;background:#a2fff9;box-shadow:0 0 15px 3px #00ffff70;animation:sweep 3s ease-in-out infinite alternate}
+@keyframes sweep{from{top:17%}to{top:83%}}
+.numbers b{font:12px var(--mono);color:#d1fff5}
+.action{display:block;color:var(--b);margin-top:16px;font-weight:500}
+#work .compact .tiles,body.simple #work .tiles{grid-template-columns:1fr}
+#work .compact .tile:not([hidden]),body.simple #work .tile:not([hidden]){display:block}
+.compact .visual,.simple .strip,.simple .tools button,#panel .tools button{display:none}
+.simple .copy,.compact .copy{padding:16px}
+.simple .copy strong,.compact .copy strong{font-size:22px!important}
+.simple .copy .action,.compact .action{display:inline-block;margin:6px 0 0}
+.brief{border-block:1px solid var(--line);padding:22px 0;justify-content:space-between;font-size:14px;color:#b4c1dd}
+.brief strong{display:block;color:white;margin:7px 0}
+.brief button{margin:5px 8px 0 0}
+.track details{margin:0;border-radius:0;background:none;border-width:0 0 1px 2px;border-left-color:var(--green)}
+.track details[data-stage=Next]{border-left-color:var(--b);background:var(--mid)}
+.track details[data-stage=Planned]{border-left-color:var(--pink)}
+.track summary{font:500 19px var(--display)}
+.track small{display:inline-block;min-width:145px;text-transform:uppercase}
+.track [data-stage=Built] small{color:var(--green)!important}
+.track [data-stage=Planned] small{color:#fb91c9!important}
+#network{position:relative;height:255px;background:radial-gradient(ellipse,#42278566,transparent 74%)}
+#network svg{position:absolute;width:100%;height:100%;stroke:#76daff85;stroke-width:.35;fill:none;stroke-dasharray:2 1;animation:flow 20s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-60}}
+#network button,#network b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid var(--line-2);font:12px var(--mono);background:var(--mid);padding:9px;border-radius:16px;max-width:34%;overflow-wrap:anywhere;text-align:center}
+#network button{cursor:pointer}
+#network b,#network button:hover{color:#fff;border-color:var(--b);box-shadow:0 0 22px #22d3ee38}
+#hand{display:grid;place-items:center;min-height:130px;overflow:hidden}
+#hand[data-step="1"] span{outline:2px dashed var(--green)}
+#hand[data-step="2"] span{filter:grayscale(1);transform:scale(1.4)}
+.classes{display:grid;grid-template-columns:repeat(7,14px);gap:6px}
+.classes i{height:14px;background:#177da7;border-radius:4px}
+.classes i:nth-child(3n){background:var(--a)}
+.demo hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:1050px){.links{display:none}#work .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#work .tiles{grid-template-columns:1fr}#work .tile:first-child:not([hidden]){display:block}.v0{height:235px}.scanner{width:165px}.track small{display:block;margin:8px 0}.track details{padding:15px}.map .world{width:39px}#network button,#network b{font-size:10px;padding:6px}.tools{gap:8px}.tools input{flex-basis:100%}}
+}
 </style>
 </head>
 <body class="text-mode"><form name="portfolio" method="post" data-netlify="true" hidden><input name="name"><input type="email" name="email"><textarea name="message"></textarea></form><canvas id="dust" aria-hidden="true"></canvas>
@@ -507,7 +581,7 @@ const PROJECTS = [
 const projectOrder=['sign-language','farm','team','bliss','chatgpt-clone','expert-system','event-platform','gas-detector'];
 PROJECTS.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id));
 PROJECTS[0].repo=GITHUB+'/SignLanguageRecognition';
-PROJECTS[0].blurb="I use OpenCV and MediaPipe to isolate hand gestures from webcam frames for classification across 35 sign classes.";
+PROJECTS[0].blurb="I built a webcam application that recognizes 35 hand signs. OpenCV captures each frame, MediaPipe locates the hand and EfficientNetB0 classifies the gesture.";
 PROJECTS[0].features=["42,739 images split into 34,192 training and 8,547 validation examples.","OpenCV capture → hand localisation → image preprocessing → EfficientNetB0 classifier in TensorFlow/Keras.","The validation set lets me check how well the classifier handles examples excluded from training."];
 PROJECTS[4].repo=GITHUB+'/Chatgpt-bot';
 PROJECTS[5].repo=GITHUB+'/Flask-API-Project';
@@ -1247,7 +1321,8 @@ function updateHover(){
     $('#scene').classList.toggle('pointing', !!hovered);
     const tip = $('#tip');
     if (hovered && hovered.userData.pick){
-      tip.querySelector('b').textContent = hovered.userData.pick.label;
+      const pick=hovered.userData.pick;
+      tip.querySelector('b').textContent = (pick.kind==='section'&&worlds[pick.id]?worlds[pick.id][0]+' · ':'')+pick.label;
       tip.querySelector('small').textContent = hovered.userData.pick.sub || '';
       tip.classList.add('on');
     } else tip.classList.remove('on');
@@ -1300,7 +1375,7 @@ function showPanel(html){
 function closePanel(){ main.inert=false;panel.classList.remove('on'); }
 
 function openPanel(id, extra){
-  if (id === 'home'){ closePanel(); return; }
+  if (id === 'home'){ closePanel(); if(isDesk())document.body.scrollTop=0;return; }
   const fns = { about:pAbout, projects:pProjects, skills:pSkills, experience:pExperience,
                 education:pEducation, achievements:pAchievements, github:pGithub,
                 resume:pResume, contact:pContact };
@@ -1326,8 +1401,80 @@ function pAbout(){
 }
 function row(k,v){ return '<div class="row"><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>'; }
 
+const worlds={
+ home:['Sun','Solar core'],about:['Earth','Pune, India'],projects:['Mars','Project satellites'],
+ skills:['Saturn','Technology rings'],experience:['Jupiter','Internship timeline'],
+ education:['Neptune','Academic history'],achievements:['Moon','Recognition'],
+ github:['Black hole','Code archive'],resume:['Starship','Print or save'],contact:['Satellite','Send a signal']
+};
+function worldButton({id,label}){
+ const [name,sub]=worlds[id];
+ return `<button data-go="${id}" class="destination"><i class="world ${id}"></i><b>${name}</b><span>${label}</span><small>${sub}</small></button>`
+}
+function brief(){
+ return `<div class="brief"><div><small>EDUCATION</small><strong>BE Information Technology · 2027</strong>PCCOER, Pune · 9.49 CGPA</div>
+ <div><small>EXPERIENCE</small><strong>AI & ML Intern</strong>EduSkills / Google Developers · Jan – Mar 2026</div>
+ <div><small>QUICK ACCESS</small><div>${act('Contact',"openPanel('contact')")}${act('Skills',"openPanel('skills')")}<a href="${GITHUB}">GitHub ↗</a></div></div></div>`
+}
+function roadmap(){
+ const steps=[
+ ['Built','Universe & accessibility','A 3D solar system, lightweight planet atlas, keyboard navigation and reduced motion.'],
+ ['Built','Project observatory','Eight case studies, four interactive previews, project comparison and technology links.'],
+ ['Built','Recruiter tools','A compact profile, education and internship history, and a printable résumé.'],
+ ['Next','Deployment checks','Verify contact form delivery and live repository statistics on Netlify.'],
+ ['Planned','Model demonstration','Add a recorded webcam walkthrough and publish evaluation metrics from the completed classifier.']
+ ];
+ return `<section id="roadmap"><small>03 &nbsp; / &nbsp; DEVELOPMENT ROADMAP</small><h2>Portfolio roadmap</h2>
+ <div class="track">${steps.map(([stage,name,detail],i)=>`<details data-stage="${stage}" ${i===3?'open':''}><summary><small>0${i+1} · ${stage}</small>${name}</summary><p>${detail}</p></details>`).join('')}</div></section>`
+}
+function refreshWork(el){
+ const box=el.closest('.observatory'),cat=box.querySelector('[aria-pressed=true]').textContent;
+ const q=box.querySelector('input').value.trim().toLowerCase();
+ let count=0;
+ [...box.querySelectorAll('.tile')].forEach((tile,i)=>{
+  const p=PROJECTS[i];
+  tile.hidden=(cat!=='All'&&tile.dataset.cat!==cat)||![p.name,p.blurb,p.kind,statusOf(i),...p.stack].join(' ').toLowerCase().includes(q);
+  if(!tile.hidden)count++
+ });
+ box.querySelector('output').textContent=count?count+' project'+(count===1?'':'s'):'No matches. Try another filter.'
+}
+function layoutWork(b){
+ const compact=b.closest('.observatory').classList.toggle('compact');
+ b.textContent=compact?'Grid view':'List view'
+}
+function scanner(){
+ return `<span class="scanner">${art(0)}<i></i></span>`
+}
+function pipeline(d){
+ const steps=[
+ ['Capture','OpenCV reads a frame from the webcam. The sample below represents the camera view.'],
+ ['Locate','MediaPipe locates the hand so the image can be cropped around the gesture.'],
+ ['Prepare','Resize the hand region to the classifier input dimensions and apply the same preprocessing used during training.'],
+ ['Classify','EfficientNetB0 scores the 35 learned classes. The application displays the top class for the current frame.']
+ ];
+ d.innerHTML=`<b>Completed system · illustrated walkthrough</b><div id="hand"></div><div class="samples">${['✊','✌','🤟'].map((v,i)=>`<button class="pill" data-sample="${i}" aria-label="Sample ${i+1}">${v}</button>`).join('')}</div>
+ <div class="stages">${steps.map(([label],i)=>`<button class="pill" data-stage="${i}">${i+1} ${label}</button>`).join('')}</div><p aria-live="polite"></p><small>Illustration only. No camera access or live prediction.</small><hr><strong>42,739 images · 35 classes</strong><div class="split"></div>34,192 train / 8,547 validation`;
+ let stage=0,sample=0;
+ function render(){
+  const hand=d.querySelector('#hand');hand.dataset.step=stage;
+  hand.innerHTML=stage===3?'<span class="classes">'+Array.from({length:35},()=>'<i></i>').join('')+'</span>':`<span>${['✊','✌','🤟'][sample]}</span>`;
+  d.querySelector('p').textContent=steps[stage][1];
+  for(const b of d.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.stage!=null?+b.dataset.stage===stage:+b.dataset.sample===sample)
+ }
+ d.onclick=e=>{const t=e.target.dataset;if(t.stage!=null)stage=+t.stage;else if(t.sample!=null){sample=+t.sample;stage=0}else return;render()};render()
+}
+function drawNetwork(k,desc){
+ const related=PROJECTS.map((p,i)=>p.stack.includes(k)||(k==='Computer Vision'&&i===0)?i:-1).filter(i=>i>=0);
+ const peers=[...new Set(related.flatMap(i=>PROJECTS[i].stack))].filter(x=>x!==k).slice(0,6);
+ const nodes=peers.length?peers:SKILLS.find(g=>g.items.some(s=>s.n===k))?.items.map(s=>s.n).filter(x=>x!==k).slice(0,6)||[];
+ const points=nodes.map((x,i)=>[50+32*Math.cos(TAU*i/nodes.length-Math.PI/2),50+36*Math.sin(TAU*i/nodes.length-Math.PI/2)]);
+ $('#network').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="32" ry="36"/>${points.map(([x,y])=>`<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('')}</svg><b>${esc(k)}</b>${nodes.map((n,i)=>`<button style="left:${points[i][0]}%;top:${points[i][1]}%">${esc(n)}</button>`).join('')}`;
+ for(const n of $$('#network button'))n.onclick=()=>$$('.cloud button').find(b=>b.textContent===n.textContent).click();
+ $('#evidence').innerHTML='<p>'+esc(desc?.d||k)+'</p>'+related.map(projectLink).join('')+(k==='TensorFlow'||k==='Computer Vision'||k==='Machine Learning'?act('Internship',"openPanel('experience')"):'')+'<p>Choose another skill</p>'
+}
+
 const categories=['AI/ML','Full stack','Full stack','Full stack','AI/ML','AI/ML','Frontend','IoT'];
-const statusOf=i=>['Computer vision','Private pilot','In development','Administration'][i]||PROJECTS[i].kind;
+const statusOf=i=>['Completed · Flagship','Private pilot','In development','Patient records'][i]||PROJECTS[i].kind;
 const act=(label,action)=>`<button class="pill" onclick="${action}">${label}</button>`;
 const projectLink=i=>act(PROJECTS[i].name,`visit(${i})`);
 function visit(i){
@@ -1352,15 +1499,16 @@ function pProjects(){
  return panelHead('PROJECT OBSERVATORY','Selected work')+catalog()
 }
 function catalog(){
- return `<div class="filters">${['All',...new Set(categories)].map((x,i)=>`<button class="pill" aria-pressed="${!i}" onclick="filterCards(this)">${x}</button>`).join('')}${act('Compare ⇄','compareProjects()')}</div>
+ return `<div class="observatory"><div class="filters">${['All',...new Set(categories)].map((x,i)=>`<button class="pill" aria-pressed="${!i}" onclick="filterCards(this)">${x}</button>`).join('')}${act('Compare ⇄','compareProjects()')}</div>
+ <div class="tools"><input type="search" aria-label="Search projects" placeholder="Search projects or technologies" oninput="refreshWork(this)"><output aria-live="polite">8 projects</output>${act('List view','layoutWork(this)')}</div>
  <div class="tiles">${PROJECTS.map((p,i)=>`<button class="tile" data-cat="${categories[i]}" onclick="visit(${i})" style="--tone:${p.colors[1]}">
- <span class="visual v${i}">${art(i)}<small>0${i+1} / ${categories[i]}</small></span>
- <span class="copy"><small>${statusOf(i)}</small><strong>${p.name} ↗</strong>${p.blurb}<em>${p.stack.slice(0,3).join(' · ')}</em></span></button>`).join('')}</div>`
+ <span class="visual v${i}">${i===0?scanner():art(i)}<small>0${i+1} / ${categories[i]}</small></span>
+ <span class="copy"><small>${statusOf(i)}</small><strong>${p.name} ↗</strong>${p.blurb}${i===0?'<span class="numbers"><b>42,739 images</b><b>35 classes</b><b>Webcam</b></span>':''}<em>${p.stack.slice(0,3).join(' · ')}</em><span class="action">${['Explore pipeline','Try basket','Move tasks','Edit sample records'][i]||'View project'} ↗</span></span></button>`).join('')}</div></div>`
 }
 function filterCards(b){
  const box=b.parentNode;
  for(const a of box.querySelectorAll('[aria-pressed]'))a.setAttribute('aria-pressed',a===b);
- for(const t of box.nextElementSibling.children)t.hidden=b.textContent!='All'&&t.dataset.cat!=b.textContent
+ refreshWork(b)
 }
 function compareProjects(){
  const select=n=>`<select aria-label="Project ${n+1}" onchange="compareResult()">${PROJECTS.map((p,i)=>`<option value="${i}" ${n===i?'selected':''}>${p.name}</option>`).join('')}</select>`;
@@ -1375,7 +1523,7 @@ function openProject(i){
  showPanel(panelHead(statusOf(i)+' · '+p.year,p.name)+`
  <p>${p.blurb}</p><div class="chips">${p.stack.map(t=>`<span class="chip hot">${t}</span>`).join('')}</div>
  ${i<4?'<div class="demo"></div>':''}
- <ul class="list">${p.features.map(f=>'<li>'+f+'</li>').join('')}</ul>
+ <h3>${i===0?'How it works':'Design & implementation'}</h3><ul class="list">${p.features.map(f=>'<li>'+f+'</li>').join('')}</ul>
  <p>${p.role}</p>${p.repo?`<a class="btn" href="${p.repo}" target="_blank" rel="noopener">View source ↗</a>`:''}
  <div class="filters">${act('← Previous','visit('+((i+7)%8)+')')}${act('All projects',"openPanel('projects')")}${act('Next →','visit('+((i+1)%8)+')')}</div>`);
  if(i<4)mountDemo(i,$('#panel .demo'))
@@ -1383,8 +1531,7 @@ function openProject(i){
 function mountDemo(i,d){
  const btn=(label,n)=>`<button class="pill" data-n="${n}">${label}</button>`;
  if(i===0){
-  d.innerHTML='<b>Gesture pipeline · illustration</b><div id="hand"></div>'+['✊','✌','🤟'].map((v,j)=>btn(v,j)).join('')+'<p>Sample → hand crop → classifier · No inference runs here.</p><strong>42,739 images · 35 classes</strong><div class="split"></div>34,192 train / 8,547 validation';
-  d.onclick=e=>{if(e.target.dataset.n)$('#hand').textContent=e.target.textContent};d.querySelector('button').click()
+  pipeline(d)
  }else if(i===1){
   const qty=[0,0,0],prices=[38,56,24];
   function render(){d.innerHTML='<b>Market basket · demo</b>'+['Tomatoes','Carrots','Spinach'].map((v,j)=>`<div class="line"><span>${v} · ₹${prices[j]}</span>${btn('−',j)} ${qty[j]} ${btn('+',j)}</div>`).join('')+'<output>Subtotal ₹'+qty.reduce((s,q,j)=>s+q*prices[j],0)+'</output>'}
@@ -1408,14 +1555,13 @@ function mountDemo(i,d){
 }
 function pSkills(highlight){
  const skills=[...new Set([...PROJECTS.flatMap(p=>p.stack),...SKILLS.flatMap(g=>g.items.map(s=>s.n))])];
- return panelHead('SKILLS CONSTELLATION','Explore by technology')+`<div class="cloud">${skills.map((s,i)=>act(s,'skill(this)')).join('')}</div><div id="evidence"></div>`
+ return panelHead('SKILLS CONSTELLATION','Explore by technology')+`<div id="network"></div><div id="evidence" aria-live="polite"></div><div class="cloud">${skills.map((s,i)=>act(s,'skill(this)')).join('')}</div>`
 }
 function skill(b){
  for(const t of b.parentNode.children)t.setAttribute('aria-pressed',t===b);
  const k=b.textContent,desc=SKILLS.flatMap(g=>g.items).find(s=>s.n===k);
- $('#evidence').innerHTML='<p>'+esc(desc?.d||k)+'</p>'+PROJECTS.map((p,i)=>p.stack.includes(k)||k==='Computer Vision'&&!i?projectLink(i):'').join('')
+ drawNetwork(k,desc)
 }
-
 function pExperience(){
   const e = EXPERIENCE[0];
   return panelHead('EXPERIENCE', e.role) +
@@ -1780,21 +1926,23 @@ function desk(simple){
  closePanel();document.body.classList.add('text-mode');$('#sheet').classList.remove('on');
  document.body.classList.toggle('simple',simple);$('#loader').classList.add('done');
  main.innerHTML=`<div class="bar"><button class="brand" onclick="desk(false)"><i>✦</i> TK<span> / UNIVERSE</span></button>
- <div class="links"><button onclick="openPanel('about')">About</button><a href="#work">Work</a><a href="#journey">Journey</a><button onclick="openPanel('contact')">Contact</button></div>
+ <div class="links"><button onclick="openPanel('about')">About</button><a href="#work">Work</a><a href="#journey">Journey</a><a href="#roadmap">Roadmap</a><button onclick="openPanel('contact')">Contact</button></div>
  ${act(simple?'Universe mode':'Recruiter mode','desk('+!simple+')')}${act('⌘ K','palette()')}</div>
  <div class="intro"><section><small class="available">● &nbsp; OPEN TO 2027 ROLES &nbsp; / &nbsp; PUNE, IN</small>
  <h1>Tanishk <span>Kekan</span></h1><b>Software Engineer · AI/ML &amp; Full Stack</b>
  <p>I build computer vision systems and web apps, from recognizing hand gestures to connecting Pune shoppers with local farms.</p>
  <div class="filters">${simple?'':act('Explore universe ↗','explore()')}<a class="pill" href="#work">View projects ↓</a><button class="pill" onclick="window.print()">Print / save résumé</button></div>
  </section><div class="system"><button class="orb" onclick="explore()" aria-label="Explore the universe"><i></i></button>
- <button class="pilot" title="Astronaut guide" onclick="palette()">👨‍🚀</button></div></div>
- <div class="strip">${act('✧ Skills',"openPanel('skills')")}${act('GitHub ↗',"openPanel('github')")}${act('◐ Theme',"document.body.classList.toggle('aurora')")}${act(REDUCED?'Motion off':'Motion on','motion(this)')}${act(audioCtx?.state==='running'?'Sound on':'Sound off','sound(this)')}${act('>_ Terminal','palette()')}</div>
+ <button class="pilot" title="Explore the planet atlas" onclick="orbitMap()">👨‍🚀</button></div></div>
+ ${simple?brief():''}
+ <div class="strip">${act('Planet atlas','orbitMap()')}${act('✧ Skills',"openPanel('skills')")}${act('GitHub ↗',"openPanel('github')")}${act('◐ Theme',"document.body.classList.toggle('aurora')")}${act(REDUCED?'Motion off':'Motion on','motion(this)')}${act(audioCtx?.state==='running'?'Sound on':'Sound off','sound(this)')}${act('>_ Terminal','palette()')}</div>
  <section id="work"><small>01 &nbsp; / &nbsp; PROJECT OBSERVATORY</small><h2>Selected work</h2>${catalog()}</section>
  <section id="journey"><small>02 &nbsp; / &nbsp; JOURNEY</small><h2>Education &amp; experience</h2>
  <div class="history">${EDUCATION.slice().reverse().map(e=>`<article><small>${e.period}</small><h3>${e.award}</h3><p>${e.school} · ${e.score}</p></article>`).join('')}
  <article><small>JAN – MAR 2026</small><h3>AI &amp; ML Intern</h3><p>EduSkills / Google Developers</p>${act('Internship work ↗',"openPanel('experience')")}</article></div>
  <h2>Recognition</h2>${badges()}</section>
- <section><small>03 &nbsp; / &nbsp; CONTACT</small><h2>Let's build something.</h2><a href="${GITHUB}">GitHub ↗</a> ${act('Get in touch ↗',"openPanel('contact')")}</section>`;
+ ${roadmap()}
+ <section><small>04 &nbsp; / &nbsp; CONTACT</small><h2>Let's build something.</h2><a href="${GITHUB}">GitHub ↗</a> ${act('Get in touch ↗',"openPanel('contact')")}</section>`;
  document.body.scrollTop=0;window.scrollTo(0,0)
 }
 function motion(b){REDUCED=!REDUCED;document.body.classList.toggle('still',REDUCED);b.textContent=REDUCED?'Motion off':'Motion on';if(REDUCED)drawDust()}
@@ -1823,11 +1971,11 @@ function explore(){
  try{boot()}catch{fallback()}
 }
 function orbitMap(){
- showPanel(panelHead('UNIVERSE · 2D','Explore the system')+'<div class="map">'+SECTIONS.slice(1).map((s,i)=>`<button data-go="${s.id}" style="--h:${i*39}deg"><i></i>${s.label}</button>`).join('')+'</div>')
+ showPanel(panelHead('UNIVERSE ATLAS','Choose a destination')+'<div class="map">'+SECTIONS.map(s=>worldButton(s)).join('')+'</div>')
 }
 function palette(){
  showPanel(panelHead('COMMAND CENTER','Where to next?')+`<form id="cmd"><input autocomplete="off" aria-label="Command" placeholder="Type projects, skills or play…"></form><div id="matches"></div><p>Enter opens the first match. Escape closes.</p>`);
- const commands=[...SECTIONS.map(s=>[s.id,()=>s.id==='home'?desk(false):openPanel(s.id)]),['play',game],['recruiter',()=>desk(true)],...PROJECTS.map((p,i)=>[p.name,()=>visit(i)])];
+ const commands=[...SECTIONS.map(s=>[s.id,()=>s.id==='home'?desk(false):openPanel(s.id)]),['atlas',orbitMap],['roadmap',()=>{desk(false);$('#roadmap').scrollIntoView()}],['play',game],['recruiter',()=>desk(true)],...PROJECTS.map((p,i)=>[p.name,()=>visit(i)])];
  const input=$('#cmd input');input.focus();
  input.oninput=()=>{const m=$('#matches');m.replaceChildren();for(const [name,fn] of commands)if(name.toLowerCase().includes(input.value.toLowerCase().trim())){const b=document.createElement('button');b.className='pill';b.textContent=name;b.onclick=fn;m.append(b)}};
  input.oninput();$('#cmd').onsubmit=e=>{e.preventDefault();$('#matches button')?.click()}
