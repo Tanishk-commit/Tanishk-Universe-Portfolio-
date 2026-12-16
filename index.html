@@ -7,7 +7,7 @@
 <meta name="description" content="Tanishk Kekan — Software Engineer, AI & ML enthusiast, full-stack developer. An interactive 3D portfolio." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono&family=Orbitron&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ---------------------------------------------------------------- tokens */
 :root{
@@ -17,7 +17,7 @@
   --glass:rgba(10,18,34,.55); --glass-2:rgba(8,14,28,.78);
   --line:rgba(124,176,255,.16); --line-2:rgba(124,176,255,.34);
   --shadow:0 24px 80px rgba(0,0,0,.6);
-  --display:'Sora','Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;
+  --display:'Space Grotesk','Sora','Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;
   --body:'Inter','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --void:#03050c; --ink:#eaf1ff; } }
@@ -270,33 +270,118 @@ body.text-mode #nav{background:linear-gradient(180deg,var(--void) 55%,rgba(3,5,1
   #resumeDoc p,#resumeDoc li{font-size:.86rem;line-height:1.55;color:#222}
   #resumeDoc .meta{color:#555;font-size:.8rem}
 }
+@media screen{
+body{--a:#8b5cf6;--b:#77e7ff;--mono:'JetBrains Mono',monospace}
+body.aurora{--a:#039d90;--b:#baffa4;--ion:#baffa4}
+#dust{display:none;position:fixed;inset:0;pointer-events:none}
+body.text-mode{background:radial-gradient(ellipse at 79% 25%,color-mix(in srgb,var(--a) 22%,transparent),transparent 43%),#040815;background-attachment:fixed}
+body.text-mode #dust{display:block}
+body.text-mode #nav,body.simple #dust,.simple .system{display:none}
+body.text-mode #panelWrap{display:flex;z-index:95}
+#panelWrap:has(.on){pointer-events:auto;background:#010416aa}
+#panel{background:#091125f5;max-height:90dvh}
+#textview{background:transparent;overflow:clip;max-width:1220px;padding:0 5vw 90px}
+#textview a{text-decoration:none}
+#textview button,.pill,.map button,summary{cursor:pointer}
+.bar,.links,.strip,.filters,.line,.cloud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{min-height:80px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.links{margin-left:auto;gap:28px;margin-right:24px}
+.links button,.brand,.pilot{border:0;background:none;padding:0}
+.brand{font:bold 16px Orbitron,system-ui;letter-spacing:2px;margin-right:auto}
+.brand i{color:var(--b);font-size:23px}
+.brand span,.links button,#textview .links a{font-size:13px;color:#bbcae3}
+.intro{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:clamp(490px,62vh,720px);position:relative}
+.intro section{z-index:1;padding:42px 0}
+#textview h1{font:bold clamp(48px,6.6vw,92px)/1.05 var(--display);letter-spacing:-.065em;margin:22px 0}
+#textview h1 span{background:linear-gradient(110deg,#c6abff,var(--b));color:transparent;background-clip:text}
+.intro b{font:500 clamp(16px,1.6vw,22px) var(--display)}
+#textview p{color:#afbdd5;max-width:48ch;font-size:16px}
+#textview small,.copy em{font:11px var(--mono);letter-spacing:.08em;color:var(--b)}
+#textview .available{color:#73ebc1}
+.system{position:relative;display:grid;place-items:center;transform:translateX(var(--shift,0px));transition:transform .6s}
+.orb{width:min(26vw,350px);aspect-ratio:1;border-radius:50%;border:0;position:relative;transform:rotate(-23deg);background:radial-gradient(circle at 22% 16%,#f0ffff 0%,transparent 18%),radial-gradient(circle at 22% 16%,transparent 23%,#07062777 49%,#020519 73%),repeating-linear-gradient(5deg,#fff1 0px,#120b531c 3px,#0000 9px,#fff2 14px),linear-gradient(var(--b),var(--a) 45%,#151150);box-shadow:inset 5px 4px 12px #cceeff,0 0 48px #6991ff55,0 0 115px #8856ff48;transition:scale .6s}
+.orb:hover{scale:1.06}
+.orb:after,.orb:before,.orb i{content:'';position:absolute;inset:34% -29%;border-radius:50%;border:1px solid #a6bbff66}
+.orb:after{clip-path:inset(50% -10% -40%);border:7px double #ccdfffaa;box-shadow:0 6px 13px #848aff77,inset 0 -6px 5px #abd7ff77}
+.orb:before{inset:-13%;border-style:dashed;animation:spin 65s linear infinite}
+.orb i{inset:30% -36%;clip-path:inset(50% 0 0)}
+.pilot{position:absolute;top:0;right:11%;font-size:32px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px) rotate(12deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.filters{margin:22px 0}
+.pill,#textview .pill,select,#cmd input,.demo input{display:inline-block;color:#dce8ff;border:1px solid #aaccff38;border-radius:30px;padding:10px 15px;font:500 13px var(--body);background:#10192cbd;transition:.22s;max-width:100%}
+.pill:hover,#textview .pill:hover,.pill[aria-pressed=true],#textview .pill[aria-pressed=true],#textview .intro .filters>:first-child{background:var(--b);color:#060c1d;transform:translateY(-2px)}
+.strip{padding:16px 0;border-block:1px solid var(--line);justify-content:space-between}
+.strip .pill{border-color:transparent!important;background:none!important;color:#bccee9!important}
+#textview>section{padding-top:68px}
+#textview h2{font:bold clamp(30px,4vw,48px) var(--display);letter-spacing:-.04em;margin:8px 0 22px;border:0}
+.tiles,.history{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tile,article,details,.demo,.lane,#field{background:#0b1326db;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left}
+.tile{padding:0;overflow:hidden;transition:.3s;min-width:0}
+.tile:hover{transform:perspective(850px) rotateY(var(--tilt,0deg)) translateY(-5px);border-color:var(--tone)}
+.visual{position:relative;height:170px;padding-top:16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 130%,var(--tone),transparent 70%),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 26px),#091127}
+.visual small{position:absolute;top:16px;left:16px}
+.mini{font:64px system-ui;text-shadow:0 0 30px var(--tone);transition:.5s}
+.tile:hover .mini{transform:scale(1.18) rotate(-7deg)}
+.copy{display:block;padding:24px;line-height:1.65;color:#b3c3dd;font-size:15px}
+.copy strong{display:block;color:white;font:bold 24px var(--display);margin:6px 0 10px}
+.copy em{display:block;margin-top:18px;letter-spacing:0;color:#c3d4ee}
+#panel .tiles{grid-template-columns:1fr}
+#panel .visual,.simple .visual{display:none}
+.simple .intro{display:block;min-height:0}
+.simple .intro p{max-width:75ch!important}
+.simple .intro h1{font-size:48px!important}
+.simple #work{padding-top:28px}
+.simple *,body.still *{animation:none!important;transition:none!important}
+details,.lane,.demo{margin:10px 0}
+.demo{background:#101e35;padding:14px;font-size:14px}
+.line{margin:12px 0;gap:5px}
+.line span{margin-right:auto;overflow-wrap:anywhere}
+#hand{text-align:center;font-size:68px;background:linear-gradient(transparent 48%,var(--b) 50%,transparent 52%);background-size:100% 200%;animation:scan 3s infinite}
+@keyframes scan{to{background-position:0 200%}}
+.split{height:7px;background:linear-gradient(90deg,var(--a) 80%,var(--b) 80%);margin:10px 0}
+.lane{padding:10px;border-style:dashed}
+#panel .pill,select,.demo input{margin:4px 2px}
+#cmd input{width:100%;margin-bottom:15px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.map button{font:10px var(--mono);background:none;border:0;padding:12px 0}
+.map i{display:block;width:48px;aspect-ratio:1;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 30% 20%,white,hsl(var(--h) 70% 58%),#040820 78%);transition:.3s}
+.map button:hover i{transform:scale(1.25)}
+#field{height:250px;position:relative}
+#field button{position:absolute}
+#formMsg:not(:empty){animation:float .65s;color:var(--b)}
+@media(max-width:850px){.links,.brand span{display:none}.intro{grid-template-columns:60% 40%}.bar{gap:5px}.tiles,.history{grid-template-columns:1fr}}
+@media(max-width:640px){.intro{display:flex;flex-direction:column-reverse;align-items:stretch}.system{padding-top:34px}.orb{width:44vw}.pilot{top:22%;right:12%}.intro section{padding:30px 0 16px}.intro h1{margin:12px 0!important}.bar{min-height:65px}.pill,#textview .pill{padding:9px 11px;font-size:12px}.filters,.strip{gap:5px}.strip{justify-content:center}#textview>section{padding-top:38px}.copy{padding:16px}.map button{font-size:8px}.brand{font-size:13px}}
+}
+@media print{#resumeDoc p,#resumeDoc li{font-size:10pt;line-height:1.32}#resumeDoc h2{margin-top:.7rem}#resumeDoc ul{margin:4px 0}}
+
 </style>
 </head>
-<body>
+<body class="text-mode"><form name="portfolio" method="post" data-netlify="true" hidden><input name="name"><input type="email" name="email"><textarea name="message"></textarea></form><canvas id="dust" aria-hidden="true"></canvas>
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="vignette" aria-hidden="true"></div>
 
 <!-- ------------------------------------------------------------- loader -->
-<div id="loader" role="status" aria-live="polite">
+<div id="loader" class="done" role="status" aria-live="polite">
   <div class="ring" aria-hidden="true"><i></i></div>
   <div id="loadTitle">INITIALIZING PERSONAL UNIVERSE</div>
   <div id="loadBarWrap"><div id="loadBar"></div></div>
   <div id="loadLog">Waking the engine…</div>
-</div>
+<button class="pill" style="margin-top:18px;cursor:pointer" onclick="desk(false)">Skip to portfolio</button></div>
 
 <!-- ---------------------------------------------------------------- nav -->
 <nav id="nav" aria-label="Universe sections">
   <button id="brand" data-go="home"><b>TANISHK KEKAN</b><span>PERSONAL UNIVERSE</span></button>
   <div id="navlist"></div>
-  <button id="textBtn" aria-pressed="false">TEXT VIEW</button>
+  <button id="textBtn" aria-pressed="false">PORTFOLIO</button>
   <button id="menuBtn" aria-expanded="false" aria-controls="sheet">MENU</button>
 </nav>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Navigation">
   <button id="sheetClose" aria-label="Close navigation">✕</button>
   <div id="sheetlist"></div>
-  <button class="navbtn" id="sheetText" style="margin-top:1.2rem;font-size:.72rem;letter-spacing:.2em;color:var(--dim)">TEXT VIEW</button>
+  <button class="navbtn" id="sheetText" style="margin-top:1.2rem;font-size:.72rem;letter-spacing:.2em;color:var(--dim)">PORTFOLIO</button>
 </div>
 
 <!-- --------------------------------------------------------------- hero -->
@@ -322,7 +407,7 @@ body.text-mode #nav{background:linear-gradient(180deg,var(--void) 55%,rgba(3,5,1
 <main id="textview"></main>
 <div id="resumeDoc" aria-hidden="true"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ==========================================================================
    TANISHK KEKAN — PERSONAL UNIVERSE
@@ -338,11 +423,11 @@ body.text-mode #nav{background:linear-gradient(180deg,var(--void) 55%,rgba(3,5,1
 
 /* ---------------------------------------------------------------- 1. DATA */
 
-/* >>> PLACEHOLDERS — replace these three lines with real values <<< */
+/* Public contact settings */
 const CONTACT = {
-  email:    "",                       // e.g. "tanishk@example.com"  (blank = shown as placeholder)
+  email: "",                       // e.g. "tanishk@example.com"  (blank = shown as placeholder)
   linkedin: "",                       // e.g. "https://linkedin.com/in/tanishkkekan"
-  resumeURL:""                        // e.g. "./Tanishk-Kekan-Resume.pdf"
+  resumeURL:"./Tanishk-Kekan-Resume.pdf"                        // e.g. "./Tanishk-Kekan-Resume.pdf"
 };
 const GITHUB = "https://github.com/Tanishk-commit";
 
@@ -406,14 +491,29 @@ const PROJECTS = [
     stack:["Embedded Electronics","Sensors","System Design"], role:"Team member — design & testing", repo:null,
     style:"lava", colors:["#5a2a1c","#c05a2e","#ffd0a0"], radius:.9 },
 
-  { id:"internship-work", name:"AI / ML Internship Projects", kind:"Applied Machine Learning", year:"2026",
-    blurb:"Practical work from the AI/ML internship: classification, detection and feature-extraction tasks taken from dataset to trained model.",
-    features:["Image classification models trained and evaluated","Object detection on annotated datasets","Feature extraction pipelines for vision inputs","Training runs compared across hyperparameter changes"],
-    stack:["Python","TensorFlow","Computer Vision","Machine Learning"], role:"Intern", repo:null,
-    style:"gas", colors:["#43307a","#7d63c9","#ded0ff"], radius:1.15 }
+  {id:"farm", name:"FarmConnect",kind:"Full stack · Marketplace",year:"2026",role:"Developer · In development",
+   blurb:"A marketplace prototype where shoppers browse local produce by grower and build a basket directly from farms.",
+   features:["Cloudflare Workers serve the catalog and order API. D1 stores stock and order snapshots.","Checkout batches stock changes and order writes. A buyer-specific token prevents duplicate orders on retry.","The private pilot uses test orders without real payments or shipments."],
+   stack:["JavaScript","Cloudflare Workers","D1"],style:"terra",colors:["#164644","#39ae89","#ecffc9"],radius:1.2},
+  {id:"team", name:"TeamFlow",kind:"Full stack · Productivity",year:"2026",role:"Developer · In development",
+   blurb:"A project management app in development for teams tracking ownership, deadlines and work in progress.",
+   features:["Planned architecture • React board → Express API → MySQL via Prisma.","Move tasks across four stages and derive completion from card status.","Planned work includes assignments, activity history and authenticated access."],
+   stack:["React","Node.js","Express","Prisma","MySQL"],style:"gas",colors:["#442a73","#9863ef","#eedcff"],radius:1.15},
+  {id:"bliss",name:"Bliss Hospital",kind:"Full stack · Administration",year:"2026",role:"Developer",
+   blurb:"A patient administration app for Bliss Maternity & Child Hospital. Staff can register patients, look up records and correct details.",
+   features:["Node.js and Express expose routes to create, read, update and delete records.","MySQL stores the patient records behind the API.","The preview uses fictional records in memory and has no connection to patient data."],
+   stack:["Node.js","Express","MySQL"],style:"ice",colors:["#124568","#5ebdec","#eafaff"],radius:1}
 ];
+const projectOrder=['sign-language','farm','team','bliss','chatgpt-clone','expert-system','event-platform','gas-detector'];
+PROJECTS.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id));
+PROJECTS[0].repo=GITHUB+'/SignLanguageRecognition';
+PROJECTS[0].blurb="I use OpenCV and MediaPipe to isolate hand gestures from webcam frames for classification across 35 sign classes.";
+PROJECTS[0].features=["42,739 images split into 34,192 training and 8,547 validation examples.","OpenCV capture → hand localisation → image preprocessing → EfficientNetB0 classifier in TensorFlow/Keras.","The validation set lets me check how well the classifier handles examples excluded from training."];
+PROJECTS[4].repo=GITHUB+'/Chatgpt-bot';
+PROJECTS[5].repo=GITHUB+'/Flask-API-Project';
 
 const SKILLS = [
+  {group:'Backend',color:'#62e0ba',pos:[0,-6,7],items:['Node.js','Express','MySQL','Prisma','Cloudflare Workers','D1'].map(n=>({n,d:n+' · Select to see related work'}))},
   { group:"Programming", color:"#63e2ff", pos:[-13,5,2], items:[
     { n:"Python",     lvl:90, d:"Primary language — ML, computer vision, Flask services and scripting." },
     { n:"C",          lvl:78, d:"Systems fundamentals, memory handling, data structures coursework." },
@@ -471,7 +571,7 @@ const TAU = Math.PI * 2;
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
 const lerp  = (a,b,t) => a + (b-a)*t;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE  = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 const rnd = (a,b) => a + Math.random()*(b-a);
 
@@ -789,6 +889,10 @@ function buildSystem(){
   const about = makePlanet({ radius:2.0, style:'terra', colors:['#12384a','#2f8fae','#d8f6ff'],
     glow:'#63e2ff', spin:.16, tiltZ:.2,
     pick:{ id:'about', kind:'section', label:'About', sub:'Who I am, where I study, what I work on' }});
+  const marker=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0xffdc82}));
+  marker.position.setFromSphericalCoords(2.04,Math.PI/2-18.52*Math.PI/180,73.86*Math.PI/180);
+  marker.userData.pick={kind:'section',id:'about',label:'Pune, India',sub:'Home base'};
+  about.userData.mesh.add(marker);pickable.push(marker);
   orbitBody(about, 24, .10, 0.6);
   bodies.about = about;
 
@@ -816,9 +920,9 @@ function buildSystem(){
   bodies.contact = sat;
 
   /* ---- PROJECTS hub + project moons ---------------------------------- */
-  const hub = makePlanet({ radius:3.0, style:'gas', colors:['#1b2a55','#3f63b8','#cfe0ff'],
-    glow:'#3d7bff', spin:.1, tiltZ:-.16,
-    pick:{ id:'projects', kind:'section', label:'Projects', sub:'Six builds orbiting here — click any one' }});
+  const hub = makePlanet({ radius:3.0, style:'rocky', colors:['#732819','#cd5733','#fdb18b'],
+    glow:'#ff7744', spin:.1, tiltZ:-.16,
+    pick:{ id:'projects', kind:'section', label:'Projects', sub:'Eight builds orbiting here — click any one' }});
   addRing(hub, 3.0, 1.5, 2.35, '150,190,255', '110,150,230', .3);
   orbitBody(hub, 40, .062, 1.9);
   bodies.projects = hub;
@@ -869,6 +973,8 @@ function buildSystem(){
   core.userData.pick = { id:'skills', kind:'section', label:'Skills', sub:'A constellation of what I build with' };
   pickable.push(core); con.add(core); spinners.push({ obj: core, speed:.2 });
   con.userData.radius = 12; con.userData.mesh = core;
+  const saturn=makePlanet({radius:2.2,style:'gas',colors:['#86461f','#dfac74','#fff6cd'],pick:core.userData.pick});
+  addRing(saturn,2.2,1.3,2.1,'248,208,143','170,139,109',.25);con.add(saturn);
   orbitBody(con, 62, .04, 3.6, 0x63e2ff, .05);
   spinners.push({ obj: con, speed: .045 });
   bodies.skills = con;
@@ -882,7 +988,7 @@ function buildSystem(){
   bodies.education = edu;
 
   /* ---- EXPERIENCE ---------------------------------------------------- */
-  const exp = makePlanet({ radius:2.3, style:'lava', colors:['#3a1c3f','#8d5bbd','#ffd9f2'],
+  const exp = makePlanet({ radius:2.3, style:'gas', colors:['#874123','#e89865','#ffedd2'],
     glow:'#8d7bff', spin:.18, tiltZ:-.25,
     pick:{ id:'experience', kind:'section', label:'Experience', sub:'AI & ML internship — EduSkills / Google Developers' }});
   orbitBody(exp, 94, .026, 0.3);
@@ -917,7 +1023,8 @@ function buildSystem(){
 
   const anchor = new THREE.Object3D(); anchor.position.set(117, 0, 0);
   anchor.userData.radius = 9; beltGroup.add(anchor);
-  bodies.achievements = anchor;
+  const moon=makePlanet({radius:2.3,style:'rocky',colors:['#414761','#878fa2','#eff2ff'],pick:{kind:'section',id:'achievements',label:'Recognition',sub:'Achievements'}});
+  anchor.add(moon);bodies.achievements=anchor;
 
   ACHIEVEMENTS.forEach((ach, i) => {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(.95,1.4), 0),
@@ -956,12 +1063,12 @@ function buildSystem(){
     blending:THREE.AdditiveBlending, map:starTexture() }));
   galaxyGroup.add(galaxy);
   const gcore = new THREE.Mesh(new THREE.SphereGeometry(2.1, 28, 20),
-    new THREE.MeshBasicMaterial({ color:0xdce8ff }));
+    new THREE.MeshBasicMaterial({ color:0x000007 }));
   gcore.userData.pick = { id:'github', kind:'section', label:'GitHub Galaxy', sub:'Repositories, languages, the profile itself' };
   pickable.push(gcore); galaxyGroup.add(gcore);
   const gglow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowSprite('rgb(150,190,255)',.1),
     transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, opacity:.8 }));
-  gglow.scale.set(34,34,1); galaxyGroup.add(gglow);
+  addRing(galaxyGroup,2.1,1.3,2.6,'255,210,145','177,135,255',.25);gglow.scale.set(15,15,1); galaxyGroup.add(gglow);
   galaxyGroup.position.set(-165, 34, -110);
   galaxyGroup.rotation.set(.42, .6, .18);
   galaxyGroup.userData.radius = 22; galaxyGroup.userData.mesh = gcore;
@@ -1021,11 +1128,11 @@ function buildSystem(){
 const ctrl = {
   theta: .85, phi: 1.12, radius: 560,
   tTheta:.85, tPhi:1.12, tRadius: 250,
-  centre: new THREE.Vector3(), anchor: new THREE.Vector3(),
+  centre:null, anchor:null,
   follow: null, minR: 12, maxR: 460, drag:false, auto:true
 };
 let focused = 'home';
-const pointer = new THREE.Vector2(-5,-5);
+let pointer;
 let pointerPx = { x:-99, y:-99 };
 let hovered = null;
 let frame = 0;
@@ -1041,6 +1148,7 @@ function launchShip(){
 }
 
 function setFocus(id, opts){
+  if(isDesk())return;
   opts = opts || {};
   const obj = bodies[id];
   focused = id;
@@ -1124,7 +1232,7 @@ function handleClick(){
   else if (p.kind === 'skill')   { enterUniverse(); setFocus('skills'); openPanel('skills', p.label); }
   else if (p.kind === 'achievement'){ enterUniverse(); setFocus('achievements'); openPanel('achievements', p.index); }
   else if (p.kind === 'comet')   { toast(QUOTES[Math.floor(Math.random()*QUOTES.length)]); }
-  else if (p.kind === 'hidden')  { toast('More projects are in orbit — this body is still unnamed.'); }
+  else if (p.kind === 'hidden')  { game(); }
 }
 
 function updateHover(){
@@ -1178,6 +1286,7 @@ function showPanel(html){
   panel.innerHTML = html;
   panel.classList.add('on');
   panel.scrollTop = 0;
+  main.inert=true;
   const c = panel.querySelector('.pclose');
   if (c) c.addEventListener('click', closePanel);
   panel.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -1186,17 +1295,18 @@ function showPanel(html){
     else { setFocus(id); openPanel(id); }
   }));
   panel.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', ()=>{ setFocus('home'); closePanel(); }));
-  wirePanel();
+  wirePanel(); panel.focus({preventScroll:true});
 }
-function closePanel(){ panel.classList.remove('on'); }
+function closePanel(){ main.inert=false;panel.classList.remove('on'); }
 
 function openPanel(id, extra){
   if (id === 'home'){ closePanel(); return; }
   const fns = { about:pAbout, projects:pProjects, skills:pSkills, experience:pExperience,
                 education:pEducation, achievements:pAchievements, github:pGithub,
                 resume:pResume, contact:pContact };
-  if (id === 'resume') launchShip();
+  if (id === 'resume' && !isDesk()) launchShip();
   if (fns[id]) showPanel(fns[id](extra));
+  if(id==='skills')($$('#panel .cloud button').find(b=>b.textContent===extra)||$('#panel .cloud button')).click();
 }
 
 function pAbout(){
@@ -1216,42 +1326,94 @@ function pAbout(){
 }
 function row(k,v){ return '<div class="row"><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>'; }
 
+const categories=['AI/ML','Full stack','Full stack','Full stack','AI/ML','AI/ML','Frontend','IoT'];
+const statusOf=i=>['Computer vision','Private pilot','In development','Administration'][i]||PROJECTS[i].kind;
+const act=(label,action)=>`<button class="pill" onclick="${action}">${label}</button>`;
+const projectLink=i=>act(PROJECTS[i].name,`visit(${i})`);
+function visit(i){
+  setFocus(PROJECTS[i].id);openProject(i)
+}
+// Small vector previews of each project's main interaction.
+function art(i){
+ const shapes=[
+ '<path d="M61 105 L43 80 Q37 66 50 72 L64 83 L57 39 Q60 30 66 39 L73 61 L74 23 Q79 12 84 23 L85 60 L93 28 Q100 20 102 32 L97 63 L110 43 Q119 38 118 50 L111 85 L98 106 Z M61 105 L85 60 L111 85 L64 83 L98 106 M73 61 L97 63"/>'+[[61,105],[43,80],[64,83],[57,39],[73,61],[74,23],[85,60],[93,28],[97,63],[110,43],[111,85],[98,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="white"/>`).join(''),
+ '<path d="M80 76 Q78 29 32 33 Q33 73 80 76 Q81 25 128 21 Q125 70 80 76 V94 M32 33 L80 76 L128 21 M21 84 L38 110 H122 L139 84 Z M53 84 L59 110 M107 84 L101 110"/>',
+ [18,63,108].map((x,j)=>`<rect x="${x}" y="28" width="36" height="74" rx="5"/><path d="M${x+7} 38h22"/>`+[0,1,2].slice(j).map(y=>`<rect x="${x+6}" y="${47+y*17}" width="24" height="12" rx="2" fill="currentColor" opacity=".65"/>`).join('')).join(''),
+ '<rect x="20" y="23" width="120" height="83" rx="10"/><path d="M36 47h22 M47 36v22 M83 41h38 M83 49h24 M28 83h30l8 -13 9 22 12 -31 9 22h35"/>',
+ '<path d="M24 30h100v56H65L42 105V86H24Z M50 57h1m18 0h1m18 0h1" stroke-width="5"/>',
+ '<path d="M80 23V56H40V90M80 56H120V90"/><circle cx="80" cy="23" r="11"/><circle cx="40" cy="90" r="11"/><circle cx="120" cy="90" r="11"/>',
+ '<rect x="30" y="28" width="100" height="80" rx="9"/><path d="M30 50h100M52 19v18M108 19v18M60 78l13 12 26 -24"/>',
+ '<circle cx="80" cy="65" r="13"/><path d="M57 42a34 34 0 0 0 0 46M103 42a34 34 0 0 1 0 46M45 30a50 50 0 0 0 0 70M115 30a50 50 0 0 1 0 70"/>'
+ ];
+ return `<svg class="mini" width="150" height="118" viewBox="0 0 160 130" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">${shapes[i]}</svg>`
+}
+
 function pProjects(){
-  return panelHead('PROJECTS · 6 BODIES IN ORBIT', 'Things I have built') +
-    '<p>Each body orbiting this planet is a project. Click one out there, or pick it from here.</p>' +
-    '<div class="cards">' + PROJECTS.map((p,i) =>
-      '<button class="card" data-go="'+esc(p.id)+'" data-project="'+i+'"><b>'+esc(p.name)+'</b>' +
-      '<small>'+esc(p.kind)+' · '+esc(p.year)+'</small></button>').join('') + '</div>';
+ return panelHead('PROJECT OBSERVATORY','Selected work')+catalog()
 }
-
+function catalog(){
+ return `<div class="filters">${['All',...new Set(categories)].map((x,i)=>`<button class="pill" aria-pressed="${!i}" onclick="filterCards(this)">${x}</button>`).join('')}${act('Compare ⇄','compareProjects()')}</div>
+ <div class="tiles">${PROJECTS.map((p,i)=>`<button class="tile" data-cat="${categories[i]}" onclick="visit(${i})" style="--tone:${p.colors[1]}">
+ <span class="visual v${i}">${art(i)}<small>0${i+1} / ${categories[i]}</small></span>
+ <span class="copy"><small>${statusOf(i)}</small><strong>${p.name} ↗</strong>${p.blurb}<em>${p.stack.slice(0,3).join(' · ')}</em></span></button>`).join('')}</div>`
+}
+function filterCards(b){
+ const box=b.parentNode;
+ for(const a of box.querySelectorAll('[aria-pressed]'))a.setAttribute('aria-pressed',a===b);
+ for(const t of box.nextElementSibling.children)t.hidden=b.textContent!='All'&&t.dataset.cat!=b.textContent
+}
+function compareProjects(){
+ const select=n=>`<select aria-label="Project ${n+1}" onchange="compareResult()">${PROJECTS.map((p,i)=>`<option value="${i}" ${n===i?'selected':''}>${p.name}</option>`).join('')}</select>`;
+ showPanel(panelHead('TECHNOLOGIES','Compare projects')+select(0)+select(1)+'<div id="versus"></div>');compareResult()
+}
+function compareResult(){
+ const [a,b]=$$('#panel select').map(s=>PROJECTS[s.value]);
+ $('#versus').innerHTML='<dl>'+row('Shared',a.stack.filter(x=>b.stack.includes(x)).join(', ')||'None')+[a,b].map(p=>row(p.name,p.stack.join(', ')+' · '+p.role)).join('')+'</dl>'
+}
 function openProject(i){
-  const p = PROJECTS[i];
-  const repoBtn = p.repo
-    ? '<a class="btn" href="'+esc(p.repo)+'" target="_blank" rel="noopener">View code on GitHub</a>'
-    : '<a class="btn ghost" href="'+GITHUB+'" target="_blank" rel="noopener">Open my GitHub profile</a>';
-  const repoNote = p.repo ? '' :
-    '<div class="note">Repository link not set for this project. Add the URL to <strong>repo</strong> in the PROJECTS data and this button points straight at it.</div>';
-  showPanel(
-    panelHead(p.kind.toUpperCase()+' · '+p.year, p.name) +
-    '<p>'+esc(p.blurb)+'</p>' +
-    '<div class="chips">'+p.stack.map(s=>'<span class="chip hot">'+esc(s)+'</span>').join('')+'</div>' +
-    '<ul class="list">'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>' +
-    '<dl class="rows">'+row('Role', p.role)+row('Year', p.year)+'</dl>' +
-    '<div class="acts">'+repoBtn+'<button class="btn ghost" data-go="projects">All projects</button>'+
-    '<button class="btn ghost" data-back>Return to universe</button></div>' + repoNote
-  );
+ const p=PROJECTS[i];
+ showPanel(panelHead(statusOf(i)+' · '+p.year,p.name)+`
+ <p>${p.blurb}</p><div class="chips">${p.stack.map(t=>`<span class="chip hot">${t}</span>`).join('')}</div>
+ ${i<4?'<div class="demo"></div>':''}
+ <ul class="list">${p.features.map(f=>'<li>'+f+'</li>').join('')}</ul>
+ <p>${p.role}</p>${p.repo?`<a class="btn" href="${p.repo}" target="_blank" rel="noopener">View source ↗</a>`:''}
+ <div class="filters">${act('← Previous','visit('+((i+7)%8)+')')}${act('All projects',"openPanel('projects')")}${act('Next →','visit('+((i+1)%8)+')')}</div>`);
+ if(i<4)mountDemo(i,$('#panel .demo'))
 }
-
+function mountDemo(i,d){
+ const btn=(label,n)=>`<button class="pill" data-n="${n}">${label}</button>`;
+ if(i===0){
+  d.innerHTML='<b>Gesture pipeline · illustration</b><div id="hand"></div>'+['✊','✌','🤟'].map((v,j)=>btn(v,j)).join('')+'<p>Sample → hand crop → classifier · No inference runs here.</p><strong>42,739 images · 35 classes</strong><div class="split"></div>34,192 train / 8,547 validation';
+  d.onclick=e=>{if(e.target.dataset.n)$('#hand').textContent=e.target.textContent};d.querySelector('button').click()
+ }else if(i===1){
+  const qty=[0,0,0],prices=[38,56,24];
+  function render(){d.innerHTML='<b>Market basket · demo</b>'+['Tomatoes','Carrots','Spinach'].map((v,j)=>`<div class="line"><span>${v} · ₹${prices[j]}</span>${btn('−',j)} ${qty[j]} ${btn('+',j)}</div>`).join('')+'<output>Subtotal ₹'+qty.reduce((s,q,j)=>s+q*prices[j],0)+'</output>'}
+  d.onclick=e=>{let j=e.target.dataset.n;if(j!=null){qty[j]=Math.max(0,qty[j]+(e.target.textContent==='+'?1:-1));render()}};render()
+ }else if(i===2){
+  let tasks=['Plan sprint','Build API','Test board'],state=[3,1,0];
+  function render(){d.innerHTML='<b>Board demo · '+state.filter(x=>x===3).length+'/3 done</b><p>Drag a task or tap it to advance.</p>'+['Backlog','To do','In progress','Done'].map((s,k)=>`<div class="lane" data-lane="${k}">${s} ${tasks.map((t,j)=>state[j]===k?btn(t,j):'').join('')}</div>`).join('');
+   for(const b of d.querySelectorAll('button'))b.draggable=true}
+  d.ondragstart=e=>e.dataTransfer.setData('text/plain',e.target.dataset.n);
+  d.ondragover=e=>e.preventDefault();
+  d.ondrop=e=>{e.preventDefault();let l=e.target.closest('.lane'),j=e.dataTransfer.getData('text/plain');if(l&&/^[012]$/.test(j)){state[j]=+l.dataset.lane;render()}};
+  d.onclick=e=>{let j=e.target.dataset.n;if(j!=null){state[j]=(state[j]+1)%4;render()}};render()
+ }else{
+  let records=['Demo 101','Demo 102'],editing=-1;
+  d.innerHTML='<b>Fictional records only · temporary demo</b><form><input aria-label="Fictional alias" placeholder="Demo alias" maxlength="25" required><button class="pill">Save</button></form><div id="records"></div>';
+  const input=d.querySelector('input');
+  function render(){$('#records').innerHTML=records.map((v,j)=>`<div class="line"><span>${esc(v)}</span>${btn('Edit',j)}${btn('Delete',j)}</div>`).join('');editing=-1;input.value=''}
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();if(input.value.trim()){records[editing<0?records.length:editing]=input.value.trim();render()}};
+  d.onclick=e=>{let j=e.target.dataset.n;if(j==null)return;if(e.target.textContent==='Edit'){editing=+j;input.value=records[j];input.focus()}else{records.splice(j,1);render()}};render()
+ }
+}
 function pSkills(highlight){
-  return panelHead('SKILLS CONSTELLATION', 'What I build with') +
-    '<p>Hover any node out in the constellation for the same detail in place.</p>' +
-    SKILLS.map(g =>
-      '<div class="eyebrow" style="margin:1.1rem 0 .55rem;color:'+g.color+'">'+esc(g.group.toUpperCase())+'</div>' +
-      '<div class="skillgrid">' + g.items.map(s =>
-        '<div class="sk" style="'+(highlight===s.n?'border-color:'+g.color+';background:rgba(120,170,255,.12)':'')+'">' +
-        '<b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small>' +
-        '<div class="meter"><i style="width:'+s.lvl+'%"></i></div></div>').join('') + '</div>'
-    ).join('');
+ const skills=[...new Set([...PROJECTS.flatMap(p=>p.stack),...SKILLS.flatMap(g=>g.items.map(s=>s.n))])];
+ return panelHead('SKILLS CONSTELLATION','Explore by technology')+`<div class="cloud">${skills.map((s,i)=>act(s,'skill(this)')).join('')}</div><div id="evidence"></div>`
+}
+function skill(b){
+ for(const t of b.parentNode.children)t.setAttribute('aria-pressed',t===b);
+ const k=b.textContent,desc=SKILLS.flatMap(g=>g.items).find(s=>s.n===k);
+ $('#evidence').innerHTML='<p>'+esc(desc?.d||k)+'</p>'+PROJECTS.map((p,i)=>p.stack.includes(k)||k==='Computer Vision'&&!i?projectLink(i):'').join('')
 }
 
 function pExperience(){
@@ -1262,7 +1424,7 @@ function pExperience(){
     '<div class="tl">' + e.points.map((pt,i) =>
       '<div class="node"><b>'+esc(pt)+'</b><small>PHASE '+(i+1)+'</small></div>').join('') + '</div>' +
     '<div class="chips">'+e.stack.map(s=>'<span class="chip hot">'+esc(s)+'</span>').join('')+'</div>' +
-    '<div class="acts"><button class="btn" data-go="projects">Work that came out of it</button></div>';
+    '<div class="acts"><button class="btn" data-go="projects">Explore projects</button></div>';
 }
 
 function pEducation(){
@@ -1275,35 +1437,27 @@ function pEducation(){
 }
 
 function pAchievements(idx){
-  return panelHead('ACHIEVEMENT BELT', 'Recognition') +
-    '<p>Four bright bodies sit in the belt. Each one is something earned.</p>' +
-    '<ul class="list">' + ACHIEVEMENTS.map((a,i) =>
-      '<li style="'+(idx===i?'color:var(--ink)':'')+'"><strong>'+esc(a.t)+'</strong><br>'+esc(a.d)+'</li>').join('') + '</ul>';
+ return panelHead('ACHIEVEMENTS','Recognition')+badges(idx)
 }
-
+function badges(idx){return ACHIEVEMENTS.map((a,i)=>`<details ${idx===i?'open':''}><summary>${a.t}</summary><p>${a.d}</p></details>`).join('')}
 function pGithub(){
-  return panelHead('GITHUB GALAXY', 'Tanishk-commit') +
-    '<p>Source for the work in this universe lives here. The galaxy holds a spiral of repositories — the profile is the honest index of them.</p>' +
-    '<div class="cards">' + PROJECTS.slice(0,4).map((p,i) =>
-      '<button class="card" data-go="'+esc(p.id)+'" data-project="'+i+'"><b>'+esc(p.name)+'</b>' +
-      '<small>'+esc(p.stack.slice(0,3).join(' · '))+'</small></button>').join('') + '</div>' +
-    '<div class="acts"><a class="btn" href="'+GITHUB+'" target="_blank" rel="noopener">Explore my GitHub</a>' +
-    '<button class="btn ghost" data-go="projects">Project detail</button></div>' +
-    '<div class="note">Individual repository cards are generated from the PROJECTS data. Set each project\'s <strong>repo</strong> URL to link them directly.</div>';
+ fetch('https://api.github.com/users/Tanishk-commit').then(r=>r.json()).then(u=>{
+ if($('#stats')&&Number.isInteger(u.public_repos))$('#stats').textContent=u.public_repos+' public repositories · '+u.followers+' followers'
+ }).catch(()=>{});
+ return panelHead('GITHUB','Tanishk-commit')+'<p id="stats">Selected repositories</p>'+PROJECTS.filter(p=>p.repo).map(p=>`<p><a class="btn ghost" href="${p.repo}">${p.name} ↗</a></p>`).join('')+`<a class="btn" href="${GITHUB}">GitHub profile ↗</a>`
 }
 
 function pResume(){
   const dl = CONTACT.resumeURL
     ? '<a class="btn" href="'+esc(CONTACT.resumeURL)+'" target="_blank" rel="noopener" download>Download PDF</a>'
     : '';
-  const note = CONTACT.resumeURL ? '' :
-    '<div class="note">No PDF attached yet. Add the file path to <strong>CONTACT.resumeURL</strong> for a direct download button — until then, “Print resume” produces a clean PDF from the record below.</div>';
+  const note='';
   return panelHead('RESUME', 'Full record') +
     '<dl class="rows">'+row('Name', PROFILE.name)+row('Focus', 'Software engineering · AI & ML')+
       row('Location', PROFILE.location)+row('Education', 'BE, PCCOER · CGPA 9.49')+
       row('Experience', 'AI & ML Intern, EduSkills / Google Developers')+'</dl>' +
     '<ul class="list">' +
-      '<li>Six projects spanning computer vision, NLP, rule-based systems and web platforms</li>' +
+      '<li>Eight projects spanning computer vision, NLP, rule-based systems and web platforms</li>' +
       '<li>Python, C, C++ · React, Flask, JavaScript · TensorFlow, Keras, OpenCV</li>' +
       '<li>Finalist, Brocode competition · GlobalSoft C and C++ certification</li>' +
     '</ul>' +
@@ -1312,23 +1466,20 @@ function pResume(){
 }
 
 function pContact(){
-  const mail = CONTACT.email
-    ? '<a class="btn ghost" href="mailto:'+esc(CONTACT.email)+'">'+esc(CONTACT.email)+'</a>'
-    : '<span class="chip">Email — add CONTACT.email</span>';
+  const mail='';
   const li = CONTACT.linkedin
     ? '<a class="btn ghost" href="'+esc(CONTACT.linkedin)+'" target="_blank" rel="noopener">LinkedIn</a>'
-    : '<span class="chip">LinkedIn — add CONTACT.linkedin</span>';
+    : '';
   return panelHead('CONTACT · CHANNEL OPEN', 'Send a signal') +
     '<div class="chips" style="margin-bottom:1.1rem">'+mail+li+
       '<a class="btn ghost" href="'+GITHUB+'" target="_blank" rel="noopener">GitHub</a></div>' +
-    '<form id="cform" novalidate>' +
+    '<form id="cform" name="portfolio" method="post" novalidate><input type="hidden" name="form-name" value="portfolio">' +
       field('name','Name','input','text','Your name') +
       field('email','Email','input','email','you@example.com') +
       field('message','Message','textarea','','What would you like to talk about?') +
       '<button class="btn" type="submit" style="margin-top:.4rem">Send message</button>' +
-      '<div id="formMsg"></div>' +
-    '</form>' +
-    (CONTACT.email ? '' : '<div class="note">This form composes a message in your visitor\'s mail client. Add <strong>CONTACT.email</strong> so it has somewhere to go — nothing here is a real address yet.</div>');
+      '<div role="status" id="formMsg"></div>' +
+    '</form>';
 }
 function field(id,label,tag,type,ph){
   const el = tag === 'textarea'
@@ -1345,7 +1496,7 @@ function wirePanel(){
     catch(e){ toast('Printing is blocked in this frame. Open the page in its own tab, then print.'); }
   });
   const form = $('#cform');
-  if (form) form.addEventListener('submit', e => {
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const v = id => (document.getElementById('f-'+id).value || '').trim();
     const setErr = (id, msg) => {
@@ -1357,14 +1508,15 @@ function wirePanel(){
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){ setErr('email','That email address is not complete.'); ok=false; } else setErr('email');
     if (v('message').length < 10){ setErr('message','Say a little more — at least ten characters.'); ok=false; } else setErr('message');
     if (!ok){ $('#formMsg').textContent = ''; return; }
-    if (CONTACT.email){
-      const href = 'mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Portfolio message from '+v('name'))+
-                   '&body='+encodeURIComponent(v('message')+'\n\n— '+v('name')+' ('+v('email')+')');
-      window.open(href, '_blank');
-      $('#formMsg').textContent = 'Message ready in your mail client.';
-    } else {
-      $('#formMsg').textContent = 'Validated. Set CONTACT.email in the data block to deliver it.';
-    }
+    const msg=form.querySelector('#formMsg'), button=form.querySelector('button');
+    button.disabled=true;msg.textContent='Sending…';
+    try{
+      if(location.protocol!=='https:')throw Error();
+      const result=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+      if(!result.ok)throw Error();
+      form.reset();msg.textContent='Message submitted. Thank you!';
+    }catch{msg.textContent='Unable to confirm delivery. Please try again later.'}
+    finally{button.disabled=false}
   });
 }
 
@@ -1417,27 +1569,7 @@ function enterUniverse(){
 }
 
 /* ------------------------------------------- accessible text version */
-function buildTextView(){
-  const li = a => '<li>'+a+'</li>';
-  $('#textview').innerHTML =
-    '<h1>'+esc(PROFILE.name)+'</h1><p class="sub">'+esc(PROFILE.role)+' · '+esc(PROFILE.location)+'</p>' +
-    '<h2>About</h2><p>'+esc(PROFILE.intro)+'</p>' +
-    '<h2>Projects</h2>' + PROJECTS.map(p =>
-      '<h3>'+esc(p.name)+'</h3><p>'+esc(p.blurb)+'</p><ul>'+p.features.map(f=>li(esc(f))).join('')+
-      '</ul><p><em>'+esc(p.stack.join(', '))+' · '+esc(p.role)+'</em></p>').join('') +
-    '<h2>Skills</h2>' + SKILLS.map(g =>
-      '<h3>'+esc(g.group)+'</h3><ul>'+g.items.map(s=>li('<strong>'+esc(s.n)+'</strong> — '+esc(s.d))).join('')+'</ul>').join('') +
-    '<h2>Experience</h2>' + EXPERIENCE.map(e =>
-      '<h3>'+esc(e.role)+' — '+esc(e.org)+'</h3><p>'+esc(e.period)+'</p><ul>'+
-      e.points.map(p=>li(esc(p))).join('')+'</ul>').join('') +
-    '<h2>Education</h2><ul>' + EDUCATION.map(e =>
-      li('<strong>'+esc(e.award)+'</strong>, '+esc(e.school)+' — '+esc(e.period)+', '+esc(e.score))).join('') + '</ul>' +
-    '<h2>Achievements</h2><ul>' + ACHIEVEMENTS.map(a=>li('<strong>'+esc(a.t)+'</strong> — '+esc(a.d))).join('') + '</ul>' +
-    '<h2>Links</h2><ul>' + li('<a href="'+GITHUB+'" target="_blank" rel="noopener">github.com/Tanishk-commit</a>') +
-      (CONTACT.email ? li('<a href="mailto:'+esc(CONTACT.email)+'">'+esc(CONTACT.email)+'</a>') : li('Email — placeholder, set CONTACT.email')) +
-      (CONTACT.linkedin ? li('<a href="'+esc(CONTACT.linkedin)+'" target="_blank" rel="noopener">LinkedIn</a>') : li('LinkedIn — placeholder, set CONTACT.linkedin')) +
-    '</ul>';
-}
+
 function buildResumeDoc(){
   $('#resumeDoc').innerHTML =
     '<h1>'+esc(PROFILE.name)+'</h1>' +
@@ -1448,9 +1580,9 @@ function buildResumeDoc(){
       ' — '+esc(e.period)+', '+esc(e.score)+'</li>').join('')+'</ul>' +
     '<h2>EXPERIENCE</h2>'+EXPERIENCE.map(e=>'<p><strong>'+esc(e.role)+'</strong>, '+esc(e.org)+' — '+esc(e.period)+
       '</p><ul>'+e.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>').join('') +
-    '<h2>PROJECTS</h2><ul>'+PROJECTS.map(p=>'<li><strong>'+esc(p.name)+'</strong> ('+esc(p.stack.join(', '))+
+    '<h2>PROJECTS</h2><ul>'+PROJECTS.slice(0,4).map(p=>'<li><strong>'+esc(p.name)+'</strong> ('+esc(p.stack.join(', '))+
       ') — '+esc(p.blurb)+'</li>').join('')+'</ul>' +
-    '<h2>SKILLS</h2><p>'+SKILLS.map(g=>esc(g.group)+': '+g.items.map(s=>esc(s.n)).join(', ')).join(' · ')+'</p>' +
+    '<h2>SKILLS</h2><p>'+[...SKILLS.map(g=>esc(g.group)+': '+g.items.map(s=>esc(s.n)).join(', '))].join(' · ')+'</p>' +
     '<h2>ACHIEVEMENTS</h2><ul>'+ACHIEVEMENTS.map(a=>'<li>'+esc(a.t)+' — '+esc(a.d)+'</li>').join('')+'</ul>';
 }
 
@@ -1478,16 +1610,7 @@ function buildNav(){
   $('#sheetClose').addEventListener('click', ()=>{
     $('#sheet').classList.remove('on'); $('#menuBtn').setAttribute('aria-expanded','false'); $('#menuBtn').focus();
   });
-  const toggleText = () => {
-    const on = document.body.classList.toggle('text-mode');
-    $('#textBtn').setAttribute('aria-pressed', on ? 'true':'false');
-    $('#textBtn').textContent = on ? 'UNIVERSE VIEW' : 'TEXT VIEW';
-    $('#sheet').classList.remove('on');
-    if (on) window.scrollTo(0,0);
-  };
-  $('#textBtn').addEventListener('click', toggleText);
-  $('#sheetText').addEventListener('click', toggleText);
-
+  for(const b of [$('#textBtn'),$('#sheetText')]){b.textContent='PORTFOLIO';b.onclick=()=>desk(false)}
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape'){
       if ($('#sheet').classList.contains('on')){ $('#sheet').classList.remove('on'); return; }
@@ -1532,7 +1655,7 @@ function animate(){
   if (!running) return;
   const dt = Math.min(clock.getDelta(), .05);
   const t  = clock.elapsedTime;
-  if (document.body.classList.contains('text-mode')) return;  // nothing to draw
+  if (isDesk()||!ready) return;  // nothing to draw
   frame++;
 
   /* orbits */
@@ -1605,12 +1728,11 @@ const STEPS = [
   ['Loading nebulae…',      () => { buildNebulae(); }],
   ['Igniting the star…',    () => { buildSun(); }],
   ['Loading planets…',      () => { buildSystem(); }],
-  ['Loading projects…',     () => { buildTextView(); }],
-  ['Loading skills…',       () => { buildResumeDoc(); }],
-  ['Loading experience…',   () => { buildHeroName(); }]
+
 ];
 
 function boot(){
+  ctrl.centre=new THREE.Vector3();ctrl.anchor=new THREE.Vector3();pointer=new THREE.Vector2(-5,-5);
   const canvas = $('#scene');
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, alpha:false, powerPreference:'high-performance' });
@@ -1637,37 +1759,111 @@ function boot(){
       $('#loadBar').style.right = (100 - Math.round((i+1)/STEPS.length*100)) + '%';
       // paint the label first, then run the (sometimes heavy) build step
       requestAnimationFrame(()=>setTimeout(()=>{
-        try { STEPS[i][1](); } catch(e){ console.error('build step failed:', e); }
+        try { STEPS[i][1](); } catch(e){ console.error('build step failed:', e);return fallback(); }
         i++; next();
       }, REDUCED ? 30 : 140));
     } else {
       $('#loadLog').textContent = 'Welcome to Tanishk Kekan\u2019s Universe';
       $('#loadBar').style.right = '0%';
+      ready=true;
       animate();
-      setTimeout(()=>{
-        $('#loader').classList.add('done');
-        $('#nav').classList.add('on');
-        playHero();
-        setFocus('home');
-      }, REDUCED ? 220 : 900);
+      if(!isDesk()) startSpace();
     }
   };
   next();
 }
 
-function fallback(){
-  document.body.classList.add('text-mode');
-  buildTextView(); buildResumeDoc(); buildNav();
-  $('#loader').classList.add('done');
-  $('#nav').classList.add('on');
-  $('#textBtn').style.display = 'none';
-  const warn = document.createElement('p');
-  warn.style.cssText = 'color:var(--warm);font-size:.8rem;border-left:1px solid var(--warm);padding-left:.8rem';
-  warn.textContent = 'WebGL is unavailable in this browser, so the 3D universe is switched off. Everything in it is written out below.';
-  $('#textview').prepend(warn);
+let ready=false,loading=false,failed=false,audioCtx;
+const isDesk=()=>document.body.classList.contains('text-mode');
+const main=$('#textview');
+function desk(simple){
+ closePanel();document.body.classList.add('text-mode');$('#sheet').classList.remove('on');
+ document.body.classList.toggle('simple',simple);$('#loader').classList.add('done');
+ main.innerHTML=`<div class="bar"><button class="brand" onclick="desk(false)"><i>✦</i> TK<span> / UNIVERSE</span></button>
+ <div class="links"><button onclick="openPanel('about')">About</button><a href="#work">Work</a><a href="#journey">Journey</a><button onclick="openPanel('contact')">Contact</button></div>
+ ${act(simple?'Universe mode':'Recruiter mode','desk('+!simple+')')}${act('⌘ K','palette()')}</div>
+ <div class="intro"><section><small class="available">● &nbsp; OPEN TO 2027 ROLES &nbsp; / &nbsp; PUNE, IN</small>
+ <h1>Tanishk <span>Kekan</span></h1><b>Software Engineer · AI/ML &amp; Full Stack</b>
+ <p>I build computer vision systems and web apps, from recognizing hand gestures to connecting Pune shoppers with local farms.</p>
+ <div class="filters">${simple?'':act('Explore universe ↗','explore()')}<a class="pill" href="#work">View projects ↓</a><a class="pill" download href="${CONTACT.resumeURL}">Résumé ↓</a></div>
+ </section><div class="system"><button class="orb" onclick="explore()" aria-label="Explore the universe"><i></i></button>
+ <button class="pilot" title="Astronaut guide" onclick="palette()">👨‍🚀</button></div></div>
+ <div class="strip">${act('✧ Skills',"openPanel('skills')")}${act('GitHub ↗',"openPanel('github')")}${act('◐ Theme',"document.body.classList.toggle('aurora')")}${act(REDUCED?'Motion off':'Motion on','motion(this)')}${act(audioCtx?.state==='running'?'Sound on':'Sound off','sound(this)')}${act('>_ Terminal','palette()')}</div>
+ <section id="work"><small>01 &nbsp; / &nbsp; PROJECT OBSERVATORY</small><h2>Selected work</h2>${catalog()}</section>
+ <section id="journey"><small>02 &nbsp; / &nbsp; JOURNEY</small><h2>Education &amp; experience</h2>
+ <div class="history">${EDUCATION.slice().reverse().map(e=>`<article><small>${e.period}</small><h3>${e.award}</h3><p>${e.school} · ${e.score}</p></article>`).join('')}
+ <article><small>JAN – MAR 2026</small><h3>AI &amp; ML Intern</h3><p>EduSkills / Google Developers</p>${act('Internship work ↗',"openPanel('experience')")}</article></div>
+ <h2>Recognition</h2>${badges()}</section>
+ <section><small>03 &nbsp; / &nbsp; CONTACT</small><h2>Let's build something.</h2><a href="${GITHUB}">GitHub ↗</a> ${act('Get in touch ↗',"openPanel('contact')")}</section>`;
+ document.body.scrollTop=0;window.scrollTo(0,0)
 }
+function motion(b){REDUCED=!REDUCED;document.body.classList.toggle('still',REDUCED);b.textContent=REDUCED?'Motion off':'Motion on';if(REDUCED)drawDust()}
+async function sound(b){
+ if(!audioCtx){
+ audioCtx=new AudioContext();
+ for(const hz of [110,164.81,220.3]){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=hz;g.gain.value=.018;o.connect(g).connect(audioCtx.destination);o.start()}
+ await audioCtx.resume()
+ }else if(audioCtx.state==='running')await audioCtx.suspend();else await audioCtx.resume();
+ b.textContent=audioCtx.state==='running'?'Sound on':'Sound off'
+}
+function startSpace(){
+ closePanel();
+ document.body.classList.remove('text-mode','simple');$('#loader').classList.add('done');$('#nav').classList.add('on');enterUniverse();setFocus('home');resize()
+}
+function fallback(){
+ failed=true;loading=false;desk(false);orbitMap()
+}
+function explore(){
+ closePanel();
+ if(REDUCED||failed||!window.THREE)return orbitMap();
+ if(ready)return startSpace();
+ if(loading)return orbitMap();
+ loading=true;document.body.classList.remove('text-mode');$('#loader').classList.remove('done');
+ try{boot()}catch{fallback()}
+}
+function orbitMap(){
+ showPanel(panelHead('UNIVERSE · 2D','Explore the system')+'<div class="map">'+SECTIONS.slice(1).map((s,i)=>`<button data-go="${s.id}" style="--h:${i*39}deg"><i></i>${s.label}</button>`).join('')+'</div>')
+}
+function palette(){
+ showPanel(panelHead('COMMAND CENTER','Where to next?')+`<form id="cmd"><input autocomplete="off" aria-label="Command" placeholder="Type projects, skills or play…"></form><div id="matches"></div><p>Enter opens the first match. Escape closes.</p>`);
+ const commands=[...SECTIONS.map(s=>[s.id,()=>s.id==='home'?desk(false):openPanel(s.id)]),['play',game],['recruiter',()=>desk(true)],...PROJECTS.map((p,i)=>[p.name,()=>visit(i)])];
+ const input=$('#cmd input');input.focus();
+ input.oninput=()=>{const m=$('#matches');m.replaceChildren();for(const [name,fn] of commands)if(name.toLowerCase().includes(input.value.toLowerCase().trim())){const b=document.createElement('button');b.className='pill';b.textContent=name;b.onclick=fn;m.append(b)}};
+ input.oninput();$('#cmd').onsubmit=e=>{e.preventDefault();$('#matches button')?.click()}
+}
+function game(){
+ showPanel(panelHead('ORBIT ARCADE','Catch 10 stars')+'<p id="points">Tap a star to start.</p><div id="field"><button class="pill">✦</button></div>');
+ let n=0,start;const b=$('#field button');
+ b.onclick=()=>{if(!n)start=performance.now();n++;b.style.left=Math.random()*80+'%';b.style.top=Math.random()*78+'%';$('#points').textContent=n+'/10';if(n===10){$('#points').textContent='10 stars in '+((performance.now()-start)/1000).toFixed(1)+'s';b.remove()}}
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}
+ if(e.key==='Escape'&&isDesk())closePanel()
+});
+$('#panelWrap').onclick=e=>{if(e.target===$('#panelWrap'))closePanel()};
+const dust=$('#dust'),ctx=dust.getContext('2d'),stars=Array.from({length:390},()=>[Math.random(),Math.random(),Math.random()]);
+let dx=0,dy=0;
+function drawDust(t=0){
+ if(!isDesk()||document.hidden)return;
+ const w=dust.width,h=dust.height;ctx.clearRect(0,0,w,h);
+ for(const [x,y,r] of stars){ctx.fillStyle='rgba(190,221,255,'+(.45+.36*Math.sin(30*x+t*.001))+')';ctx.fillRect(x*w+r*dx,y*h+r*dy,r*1.8+.3,r*1.8+.3)}
+ const x=(t%9000)*.8;
+ ctx.beginPath();ctx.moveTo(x,30+x*.27);ctx.lineTo(x-94,5+x*.27);ctx.strokeStyle='#c3eaff77';ctx.stroke()
+}
+function sizeDust(){dust.width=innerWidth;dust.height=innerHeight;drawDust()}
+window.addEventListener('resize',sizeDust);
+document.addEventListener('pointermove',e=>{
+ if(REDUCED||MOBILE)return;
+ dx=(e.clientX/innerWidth-.5)*24;dy=(e.clientY/innerHeight-.5)*24;
+ document.body.style.setProperty('--shift',dx+'px');
+ const b=e.target.closest('.tile');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--tilt',(e.clientX-r.left-r.width/2)*.023+'deg')}
+});
+setInterval(()=>{if(!REDUCED&&!document.body.classList.contains('simple'))drawDust(performance.now())},50);
+document.body.classList.toggle('still',REDUCED);
+desk(REDUCED);sizeDust();buildResumeDoc();
 
-if (typeof THREE === 'undefined') fallback(); else boot();
 </script>
 </body>
 </html>
+
