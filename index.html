@@ -427,7 +427,7 @@ details,.lane,.demo{margin:10px 0}
 const CONTACT = {
   email: "",                       // e.g. "tanishk@example.com"  (blank = shown as placeholder)
   linkedin: "",                       // e.g. "https://linkedin.com/in/tanishkkekan"
-  resumeURL:"./Tanishk-Kekan-Resume.pdf"                        // e.g. "./Tanishk-Kekan-Resume.pdf"
+  resumeURL:""                        // e.g. "./Tanishk-Kekan-Resume.pdf"
 };
 const GITHUB = "https://github.com/Tanishk-commit";
 
@@ -1785,7 +1785,7 @@ function desk(simple){
  <div class="intro"><section><small class="available">● &nbsp; OPEN TO 2027 ROLES &nbsp; / &nbsp; PUNE, IN</small>
  <h1>Tanishk <span>Kekan</span></h1><b>Software Engineer · AI/ML &amp; Full Stack</b>
  <p>I build computer vision systems and web apps, from recognizing hand gestures to connecting Pune shoppers with local farms.</p>
- <div class="filters">${simple?'':act('Explore universe ↗','explore()')}<a class="pill" href="#work">View projects ↓</a><a class="pill" download href="${CONTACT.resumeURL}">Résumé ↓</a></div>
+ <div class="filters">${simple?'':act('Explore universe ↗','explore()')}<a class="pill" href="#work">View projects ↓</a><button class="pill" onclick="window.print()">Print / save résumé</button></div>
  </section><div class="system"><button class="orb" onclick="explore()" aria-label="Explore the universe"><i></i></button>
  <button class="pilot" title="Astronaut guide" onclick="palette()">👨‍🚀</button></div></div>
  <div class="strip">${act('✧ Skills',"openPanel('skills')")}${act('GitHub ↗',"openPanel('github')")}${act('◐ Theme',"document.body.classList.toggle('aurora')")}${act(REDUCED?'Motion off':'Motion on','motion(this)')}${act(audioCtx?.state==='running'?'Sound on':'Sound off','sound(this)')}${act('>_ Terminal','palette()')}</div>
